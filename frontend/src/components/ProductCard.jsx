@@ -77,6 +77,7 @@ const ProductCard = ({ product }) => {
                         className="object-cover mx-auto rounded-xl"
                     />
                 </div>
+                <div className="flex mx-auto mt-4">{currentIndex+1}/{product?.images.length}</div>
                 {product.images.length > 1 &&
                     <>
                         <button
