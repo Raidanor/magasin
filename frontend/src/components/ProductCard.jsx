@@ -70,8 +70,8 @@ const ProductCard = ({ product }) => {
 
 	return (
         <div className='flex w-full relative flex-col rounded-lg border border-gray-700 shadow-lg mb-4'>
-            <div className="flex w-full relative flex-col rounded-lg  border-gray-700 shadow-lg mb-4">
-                <div className="relative mx-3 mt-3 flex md:h-100 h-80 rounded-xl">
+            <div className="flex w-full relative flex-col rounded-lg  border-gray-700 mb-4">
+                <div className="relative mx-3 mt-2 flex md:h-100 h-80 rounded-xl">
                     <img
                         src={product?.images[currentIndex]}
                         className="object-cover mx-auto rounded-xl"
