@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Trash, Star, Edit3, XCircle, Upload, PlusCircle, Loader, BoxesIcon } from "lucide-react";
+import { Trash, Star, Edit3, XCircle, Upload, PlusCircle, Loader, BoxesIcon, XCircleIcon } from "lucide-react";
 import { useProductStore } from "../stores/useProductStore";
 import { useCategoryStore } from "../stores/useCategoryStore";
 
@@ -201,6 +201,10 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
 			reader.readAsDataURL(file); // base64
 		}
 	};
+    const deleteOneImage = (index) => {
+        setImage(image => image.filter((item, i) => i !== index))
+
+    }
 
     useEffect(() => {
         setNewProduct(oneProduct)
@@ -444,14 +448,19 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
                             Clear images
                         </button>
                         {Array.isArray(image) && <span className='ml-3 text-sm text-gray-400'>{image.length} image(s) uploaded </span>}
-                        <div className="flex gap-3 overflow-x-auto p-2 scroll-smooth">
+                        <div className="flex gap-3 p-2 overflow-x-auto scroll-smooth">
                             {image?.length > 0 && image.map((src, index) => (
-                                <img
-                                    key={index}
-                                    src={src}
-                                    alt={`img-${index}`}
-                                    className="h-48 w-auto flex-shrink-0 rounded-lg object-cover"
-                                />
+                                <div className="relative">
+                                    <img
+                                        key={index}
+                                        src={src}
+                                        alt={`img-${index}`}
+                                        className="h-48 w-auto flex-shrink-0 rounded-lg object-cover"
+                                    />
+                                    <button type="button" className="absolute top-0 right-0 mb-auto ml-auto" onClick={() => deleteOneImage(index)}>
+                                        <XCircleIcon className="size-8 text-red-500 hover:text-red-800"/>
+                                    </button>
+                                </div>
                             ))}
                         </div>
                     </div>
