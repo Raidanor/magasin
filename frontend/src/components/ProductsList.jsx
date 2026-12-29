@@ -33,7 +33,7 @@ const ProductsList = () => {
 
 	return (
 		<motion.div
-			className='bg-gray-800 shadow-lg rounded-lg overflow-hidden mx-auto flex w-full xl:w-4/5'
+			className='bg-gray-800 shadow-lg rounded-lg overflow-hidden mx-auto flex w-full'
 			initial={{ opacity: 0, y: 20 }}
 			animate={{ opacity: 1, y: 0 }}
 			transition={{ duration: 0.2 }}
@@ -72,34 +72,34 @@ const ProductsList = () => {
 					{products?.map((product) => (
 						<tr key={product._id} className='hover:bg-gray-700'>
                             
-							<td className='pl-3 py-4 whitespace-nowrap '>
+							<td className='pl-3 py-4'>
                                 <Link to={`/product/${product._id}`}>
                                     <div className='flex items-center hover:underline '>
                                         <div className='flex-shrink-0 h-10 w-10'>
                                             <img
-                                                className='h-10 w-10 rounded-full object-cover'
+                                                className='rounded-full object-cover'
                                                 src={product.images[0]}
                                                 alt={product.name}
                                             />
                                         </div>
-                                        <div className='ml-2 truncate'>
-                                            <div className='text-sm font-medium text-white'>{product.name}</div>
+                                        <div className='ml-2'>
+                                            <div className=' font-medium text-white'>{product.name}</div>
                                         </div>
                                     </div>
                                 </Link>
 							</td>
                             
-							<td className='flex py-4 whitespace-nowrap '>
-                                <div className="max-h-30 overflow-y-auto ">
+							<td className='flex py-4'>
+                                <div className="max-h-30 overflow-y-auto divide-y-1">
                                     {product.info.map(p => (
-                                        <div key={p.size} className='text-sm text-gray-300 my-0.5 px-1'>
+                                        <div key={p.size} className=' text-gray-300 my-0.5 px-1'>
                                             Rs.{p.price}
                                             &emsp;
                                             {p.size ? p.size : ""}
                                         </div>
                                     ))}
                                 </div>
-                                <div className="text-sm text-gray-300 my-0.5 border-l px-1">
+                                <div className=" text-gray-300 my-0.5 border-l px-1">
                                     {product?.colors?.map(c => (
                                         <div key={c}>
                                             {c}
@@ -108,9 +108,9 @@ const ProductsList = () => {
                                 </div>
 							</td>
 							<td className='py-4 whitespace-nowrap'>
-								<div className='text-sm text-gray-300'>{product.category}</div>
+								<div className=' text-gray-300'>{product.category}</div>
 							</td>
-							<td className='py-4 whitespace-nowrap text-sm font-medium'>
+							<td className='py-4 whitespace-nowrap  font-medium'>
                                 <button
 									onClick={() => toggleFeaturedProduct(product._id)}
 									className={`p-2 mx-1 rounded-full ${
@@ -118,7 +118,7 @@ const ProductsList = () => {
 									} hover:bg-yellow-500 transition-colors duration-200`}
                                     title="Toggle Featured"
 								>
-									<Star className='h-5 w-5' />
+									<Star className='' />
 								</button>
 
                                 <button
@@ -128,7 +128,7 @@ const ProductsList = () => {
 									} hover:bg-red-500 transition-colors duration-200`}
                                     title="Toggle limited stock"
 								>
-									<BoxesIcon className='h-5 w-5' />
+									<BoxesIcon className='' />
 								</button>
 
                                 <button
@@ -138,7 +138,7 @@ const ProductsList = () => {
 									} hover:bg-green-200 transition-colors duration-200`}
                                     title="Toggle available"
 								>
-									<Gem className='h-5 w-5' />
+									<Gem className='' />
 								</button>
 
                                 <button
@@ -146,7 +146,7 @@ const ProductsList = () => {
 									className='text-gray-400 hover:text-white'
                                     title="Edit product info"
 								>
-									<Edit3 className='h-5 w-5 mx-2' />
+									<Edit3 className='mx-2' />
 								</button>
 
                                 <button
@@ -154,7 +154,7 @@ const ProductsList = () => {
 									className='text-red-400 hover:text-red-300'
                                     title="Delete Product"
 								>
-									<Trash className='h-5 w-5 mx-2' />
+									<Trash className='mx-2' />
 								</button>
 							</td>
 						</tr>
@@ -258,8 +258,7 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
         setNewColor("")
     }
     return(
-        <div className="fixed inset-0 flex justify-center items-center transition-colors 
-           bg-black/60"
+        <div className="fixed inset-0 flex justify-center items-center transition-colors bg-black/60"
             onClick={onClose}
         >
             <div className={`w-3/4 py-4 px-5 items-center bg-gray-800 rounded-xl shadow transition-all outline-1 outline-gray-400 max-h-5/6 overflow-y-auto
@@ -276,7 +275,7 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
                 <form onSubmit={handleSubmit} className='space-y-4'>
                     {/* adding name */}
                     <div>
-                        <label htmlFor='name' className='block text-sm font-medium text-gray-300'>
+                        <label htmlFor='name' className='block  font-medium text-gray-300'>
                             Product Name
                         </label>
                         <input
@@ -294,7 +293,7 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
                     
                     {/* adding description */}
                     <div>
-                        <label htmlFor='description' className='block text-sm font-medium text-gray-300'>
+                        <label htmlFor='description' className='block  font-medium text-gray-300'>
                             Description
                         </label>
                         <textarea
@@ -312,7 +311,7 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
 
                     {/* adding Price & Size */}
                     <div>
-                        <label htmlFor='price' className='block text-sm font-medium text-gray-300'>
+                        <label htmlFor='price' className='block  font-medium text-gray-300'>
                             Add Price & Size
                         </label>
                         <div className="flex my-2">
@@ -360,12 +359,12 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
                         </div>
                         <div className="flex">
                             <button type="button" className='mr-auto flex justify-center mt-2 py-2 px-4 border border-transparent rounded-md 
-                            shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 
+                            shadow-sm  font-medium text-white bg-emerald-600 hover:bg-emerald-700 
                             focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 disabled:opacity-50'
                             onClick={ addToArray }>Add</button>
 
                             <button type="button" className="ml-auto flex mt-2 py-2 px-4 border border-transparent rounded-md 
-                            shadow-sm text-sm font-medium text-white bg-red-700 hover:bg-red-900 
+                            shadow-sm  font-medium text-white bg-red-700 hover:bg-red-900 
                             focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-400 disabled:opacity-50" onClick={() => setInfo([])}>Clear Price & Size</button>
                         </div>
                         {info?.length > 0 && 
@@ -419,7 +418,7 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
 
                     {/* adding category */}
                     <div>
-                        <label htmlFor='category' className='block text-sm font-medium text-gray-300'>
+                        <label htmlFor='category' className='block  font-medium text-gray-300'>
                             Category
                         </label>
                         <select
@@ -446,18 +445,18 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
                         <input type='file' id='image' className='sr-only' accept='image/*' onChange={handleImageChange} />
                         <label
                             htmlFor='image'
-                            className='cursor-pointer bg-gray-700 py-2 px-3 mx-auto border border-gray-600 rounded-md shadow-sm text-sm leading-4 font-medium text-gray-300 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500'
+                            className='cursor-pointer bg-gray-700 py-2 px-3 mx-auto border border-gray-600 rounded-md shadow-sm  leading-4 font-medium text-gray-300 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500'
                         >
                             <Upload className='h-5 w-5 inline-block mr-2' />
                             Upload Image
                             
                         </label>
                         <button type="button" className="ml-auto flex mt-2 py-2 px-4 border border-transparent rounded-md 
-                        shadow-sm text-sm font-medium text-white bg-red-700 hover:bg-red-900 
+                        shadow-sm  font-medium text-white bg-red-700 hover:bg-red-900 
                         focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-400 disabled:opacity-50" onClick={() => setImage([])}>
                             Clear images
                         </button>
-                        {Array.isArray(image) && <span className='ml-3 text-sm text-gray-400'>{image.length} image(s) uploaded </span>}
+                        {Array.isArray(image) && <span className='ml-3  text-gray-400'>{image.length} image(s) uploaded </span>}
                         <div className="flex gap-3 p-2 overflow-x-auto scroll-smooth">
                             {image?.length > 0 && image.map((src, index) => (
                                 <div className="relative flex-shrink-0">
@@ -479,7 +478,7 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
                     <button
                         onClick={handleSubmit}
                         className='w-full flex justify-center py-2 px-4 border border-transparent rounded-md 
-                        shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 
+                        shadow-sm  font-medium text-white bg-emerald-600 hover:bg-emerald-700 
                         focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 disabled:opacity-50'
                         disabled={loading}
                     >
