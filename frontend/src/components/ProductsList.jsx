@@ -450,7 +450,7 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
                         {Array.isArray(image) && <span className='ml-3 text-sm text-gray-400'>{image.length} image(s) uploaded </span>}
                         <div className="flex gap-3 p-2 overflow-x-auto scroll-smooth">
                             {image?.length > 0 && image.map((src, index) => (
-                                <div className="relative">
+                                <div className="relative flex-shrink-0">
                                     <img
                                         key={index}
                                         src={src}
