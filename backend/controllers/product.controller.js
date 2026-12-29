@@ -169,7 +169,7 @@ export const getRecommendedProducts = async (req, res) => {
 export const getProductsByCategory = async (req, res) => {
     const { category } = req.params
     try {
-        const products = await Product.find({ category })
+        const products = await Product.find({ category, isAvailable: true })
         res.json({products})
     } catch (error) {
         console.log("Error in getProductsByCategory function")
@@ -191,6 +191,23 @@ export const toggleFeaturedProduct  = async (req, res) => {
         }
     } catch (error) {
         console.log("Error in toggleFeaturedProduct function")
+        res.status(500).json({ error: error.message})
+    }
+}
+
+export const toggleAvailable  = async (req, res) => {
+    try {
+        const product = await Product.findById(req.params.id)
+        if (product) { 
+            product.isAvailable = !product.isAvailable 
+            const updatedProduct = await product.save()
+            await updateFeaturedProductsCache()
+            res.json(updatedProduct)
+        } else {
+            res.status(404).json({ message: "Product not Found"})
+        }
+    } catch (error) {
+        console.log("Error in toggleAvailable function")
         res.status(500).json({ error: error.message})
     }
 }

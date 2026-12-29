@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Trash, Star, Edit3, XCircle, Upload, PlusCircle, Loader, BoxesIcon, XCircleIcon } from "lucide-react";
+import { Trash, Star, Edit3, XCircle, Upload, PlusCircle, Loader, BoxesIcon, XCircleIcon, Gem } from "lucide-react";
 import { useProductStore } from "../stores/useProductStore";
 import { useCategoryStore } from "../stores/useCategoryStore";
 
@@ -9,7 +9,7 @@ import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
 
 const ProductsList = () => {
-	const { deleteProduct, toggleFeaturedProduct, toggleLimitedProduct, products, getOneProduct, oneProduct, fetchAllProducts } = useProductStore();
+	const { deleteProduct, toggleFeaturedProduct, toggleAvailable, toggleLimitedProduct, products, getOneProduct, oneProduct, fetchAllProducts } = useProductStore();
     const { categories, getCategories } = useCategoryStore()
     
     useEffect(() => {
@@ -130,7 +130,17 @@ const ProductsList = () => {
 								>
 									<BoxesIcon className='h-5 w-5' />
 								</button>
-                                
+
+                                <button
+									onClick={() => toggleAvailable(product._id)}
+									className={`p-2 mx-1 rounded-full ${
+										product.isAvailable ? "bg-emerald-600 text-gray-300" : "bg-gray-600 text-gray-300"
+									} hover:bg-green-200 transition-colors duration-200`}
+                                    title="Toggle available"
+								>
+									<Gem className='h-5 w-5' />
+								</button>
+
                                 <button
 									onClick={() => openModal(product._id)}
 									className='text-gray-400 hover:text-white'
