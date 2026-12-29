@@ -72,7 +72,7 @@ export const useProductStore = create((set) => ({
 				),
 				loading: false,
 			}));
-            toast.success("Product Featured toggle")
+            toast.success("Product Featured toggled")
 		} catch (error) {
 			set({ loading: false });
 			toast.error(error.response.data.error || "Failed to update product");
@@ -89,12 +89,31 @@ export const useProductStore = create((set) => ({
 				),
 				loading: false,
 			}));
-            toast.success("Product Limited toggle")
+            toast.success("Product Limited toggled")
 		} catch (error) {
 			set({ loading: false });
 			toast.error(error.response.data.error || "Failed to update product");
 		}
 	},
+
+    toggleAvailable: async (productId) => {
+		set({ loading: true });
+		try {
+			const response = await axios.patch(`/products/toggleavailable/${productId}`);
+			// this will update the isAvailable prop of the product
+			set((prevProducts) => ({
+				products: prevProducts.products.map((product) =>
+					product._id === productId ? { ...product, isAvailable: response.data.isAvailable } : product
+				),
+				loading: false,
+			}));
+            toast.success("Product Availability toggled")
+		} catch (error) {
+			set({ loading: false });
+			toast.error(error.response.data.error || "Failed to update product");
+		}
+	},
+
 	fetchFeaturedProducts: async () => {
 		set({ loading: true });
 		try {

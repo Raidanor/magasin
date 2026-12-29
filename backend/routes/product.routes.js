@@ -2,7 +2,8 @@ import express from "express"
 import { getAllProducts, getFeaturedProducts, createProduct,
         deleteProduct, getRecommendedProducts,
         getProductsByCategory, toggleFeaturedProduct,
-        editProduct, getOneProduct, toggleLimitedProduct } 
+        editProduct, getOneProduct, toggleLimitedProduct, 
+        toggleAvailable} 
     from "../controllers/product.controller.js"
 import { protectRoute, adminRoute } from "../middleware/auth.middleware.js"
 
@@ -21,6 +22,7 @@ router.post("/edit/:id", protectRoute, adminRoute, editProduct)
 
 router.patch("/togglefeatured/:id", protectRoute, adminRoute, toggleFeaturedProduct)
 router.patch("/togglelimited/:id", protectRoute, adminRoute, toggleLimitedProduct)
+router.patch("/toggleavailable/:id", protectRoute, adminRoute, toggleAvailable)
 
 
 export default router
