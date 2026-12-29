@@ -129,3 +129,13 @@ export const getOneCategory = async (req, res) => {
         res.status(500).json({message: error.message})
     }
 }
+
+export const getOneCategoryByRef = async (req, res) => {
+    try {
+        const category = await Category.findOne({ref:req.params.ref})
+        res.json({ category })
+    } catch (error) {
+        console.log("Error in getOneCategoryByRef function", error)
+        res.status(500).json({message: error.message})
+    }
+}

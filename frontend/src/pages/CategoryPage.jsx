@@ -7,25 +7,25 @@ import { useProductStore } from "../stores/useProductStore";
 
 const CategoryPage = () => {
 	const { fetchProductsByCategory, products } = useProductStore();
-    const { categories, getCategories } = useCategoryStore()
+    const { getOneCategoryByRef, oneCategory } = useCategoryStore()
 
 	const { category: temp_ } = useParams();
 
-    const [cat, setCat] = useState({})
-
-    let category = {}
+    // const [cat, setCat] = useState({})
 
 	useEffect(() => {
-        getCategories()
+        /* idk what i was smoking, all this is useless and convoluted*/
+        /* actually it was to get category name, way better ways to do it than this tho*/
 
-        categories?.forEach(element => {
-            if (element.ref  === temp_){
-                category = element
-                setCat(element)
-            }
-        });
-
-		fetchProductsByCategory(category.ref);
+        // getCategories()
+        // categories?.forEach(element => {
+        //     if (element.ref  === temp_){
+        //         category = element
+        //         setCat(element)
+        //     }
+        // });
+        getOneCategoryByRef(temp_)
+		fetchProductsByCategory(temp_);
         
 	}, []);
 
@@ -38,7 +38,7 @@ const CategoryPage = () => {
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.8 }}
 				>
-					{cat.name}
+					{oneCategory?.name}
 				</motion.h1>
 
 				<motion.div
