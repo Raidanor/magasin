@@ -90,16 +90,16 @@ const ProductsList = () => {
 							</td>
                             
 							<td className='flex py-4'>
-                                <div className="max-h-30 overflow-y-auto divide-y-1">
+                                <div className="max-h-30 overflow-y-auto divide-y-1 my-auto">
                                     {product.info.map(p => (
-                                        <div key={p.size} className=' text-gray-300 my-0.5 px-1'>
+                                        <div key={p.size} className=' text-gray-300 px-1'>
                                             Rs.{p.price}
                                             &emsp;
                                             {p.size ? p.size : ""}
                                         </div>
                                     ))}
                                 </div>
-                                <div className=" text-gray-300 my-0.5 border-l px-1">
+                                <div className=" text-gray-300 border-l divide-y-1 px-1 my-auto">
                                     {product?.colors?.map(c => (
                                         <div key={c}>
                                             {c}
@@ -179,7 +179,7 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
 {
     if (!open) return null
 
-    const { editProduct, loading } = useProductStore();
+    const { editProduct, loading, deleteOneImage } = useProductStore();
 
     const [newProduct, setNewProduct] = useState({});
 
@@ -211,9 +211,12 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
 			reader.readAsDataURL(file); // base64
 		}
 	};
-    const deleteOneImage = (index) => {
-        setImage(image => image.filter((item, i) => i !== index))
-
+    const deleteImage = async (index) => {
+        const ok = window.confirm("Are you sure you want to delete this image? This cannot be undone");
+        if (ok) {
+            await deleteOneImage(image[index])
+            setImage(image => image.filter((item, i) => i !== index))
+        }
     }
 
     useEffect(() => {
@@ -466,7 +469,7 @@ const EditForm = ({open, onClose, children, oneProduct, categories}) =>
                                         alt={`img-${index}`}
                                         className="h-48 w-auto flex-shrink-0 rounded-lg object-cover"
                                     />
-                                    <button type="button" className="absolute top-0 right-0 mb-auto ml-auto" onClick={() => deleteOneImage(index)}>
+                                    <button type="button" className="absolute top-0 right-0 mb-auto ml-auto" onClick={() => deleteImage(index)}>
                                         <XCircleIcon className="size-8 text-red-500 hover:text-red-800"/>
                                     </button>
                                 </div>

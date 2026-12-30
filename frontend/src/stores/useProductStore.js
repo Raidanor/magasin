@@ -61,6 +61,21 @@ export const useProductStore = create((set) => ({
 			toast.error(error.response.data.error || "Failed to delete product");
 		}
 	},
+    deleteOneImage: async (imageURL) => {
+		set({ loading: true });
+		try {
+            console.log(imageURL)
+            const publicId = imageURL.split("/").pop().split(".")[0]
+            console.log(publicId)
+			await axios.delete(`/products/deleteOneImage/${publicId}`);
+
+            toast.success("Image deleted")
+            set({ loading: false });
+		} catch (error) {
+			set({ loading: false });
+			toast.error(error.response.data.error || "Failed to delete one image");
+		}
+	},
 	toggleFeaturedProduct: async (productId) => {
 		set({ loading: true });
 		try {

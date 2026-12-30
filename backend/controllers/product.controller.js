@@ -140,6 +140,20 @@ export const deleteProduct = async (req, res) => {
     }
 }
 
+export const deleteOneImage = async (req, res) => {
+    try {
+        const publicId = req.params.publicId
+        
+        await cloudinary.uploader.destroy(`products/${publicId}`)
+        console.log("deleted image from cloudinary")
+
+        res.json({ message: "image deleted from cloudinary" })
+    } catch (error) {
+        console.log("Error in deleteOneImage function")
+        res.status(401).json({ error: error.message})
+    }
+}
+
 export const getRecommendedProducts = async (req, res) => {
     try {
         const products = await Product.aggregate([
