@@ -2,8 +2,8 @@ import Coupon from "../models/coupon.model.js";
 import Order from "../models/order.model.js";
 import axios from "axios"
 
-const base = "https://api-m.sandbox.paypal.com";
 // Change to https://api-m.paypal.com for production
+const base = "https://api-m.sandbox.paypal.com";
 
 import { MailerSend, EmailParams, Sender, Recipient } from "mailersend";
 
@@ -43,9 +43,9 @@ export const payCash = async (req, res) => {
         });
 
         await newOrder.save();
-        console.log(newOrder)
         sendEmailToCustomer(newOrder, user)
         sendOrderToAdmin(newOrder, user)
+        // sendEmailToSelf(newOrder, user)
 
         res.status(200).json({
             success: true,
@@ -255,6 +255,52 @@ async function sendOrderToAdmin(order, user) {
         console.error("Error sending email:", error);
     }
 }
+
+// async function sendEmailToSelf(order, user) {
+//     console.log("sending email to self")
+
+//     const mailerSend = new MailerSend({apiKey: process.env.MAILERSEND_API_KEY,});
+
+//     const sentFrom = new Sender("jasbeen@the-best-choice.store", "The Best Choice");
+//     const recipients = [new Recipient("jasbeen@the-best-choice.store")];
+
+//     const personalization = [{
+//         email: "jasbeen@the-best-choice.store",
+//         data: {
+//             name: user.name,
+//             address: user.address,
+//             phoneNumber: user.phoneNumber,
+
+//             id: order._id,
+//             total: order.totalAmount,
+//             products: order.products,
+//             createdAt: new Date(order.createdAt).toLocaleString('en-GB', { 
+//                 day:'numeric', 
+//                 month: 'long', 
+//                 year:'numeric',
+//                 hour:"2-digit", 
+//                 minute: "2-digit", 
+//                 second:"2-digit",
+//                 timeZone: 'Etc/GMT-4', 
+//                 timeZoneName: 'short'
+//             }),
+//             payment_type: order.payment_type,
+//         },
+//     }];
+
+//     const emailParams = new EmailParams()
+//     .setFrom(sentFrom)
+//     .setTo(recipients)
+//     .setSubject("Order Copy (Self) for " + user.name + ". Date: " + order.createdAt)
+//     .setTemplateId("neqvygm1ko5g0p7w")
+//     .setPersonalization(personalization)
+
+//     try {
+//         const response = await mailerSend.email.send(emailParams)
+//     } catch (error) {
+//         console.error("Error sending self email:", error);
+//     }
+// }
 
 // async function createNewCoupon(userId) {
 // 	await Coupon.findOneAndDelete({ userId });
