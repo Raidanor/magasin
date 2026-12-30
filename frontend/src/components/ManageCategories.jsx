@@ -66,7 +66,7 @@ const ManageCategories = () => {
     }
 	return (
 		<motion.div
-			className='bg-gray-800 shadow-lg rounded-lg p-8 mb-8 w-full xl:w-3/5 mx-auto'
+			className='bg-gray-800 shadow-lg rounded-lg p-8 mb-8 w-full xl:w-4/5 mx-auto'
 			initial={{ opacity: 0, y: 20 }}
 			animate={{ opacity: 1, y: 0 }}
 			transition={{ duration: 0.8 }}
@@ -112,20 +112,20 @@ const ManageCategories = () => {
 					<input type='file' id='image' className='sr-only' accept='image/*' onChange={handleImageChange} />
 					<label
 						htmlFor='image'
-						className='cursor-pointer bg-gray-700 py-2 px-3 mx-auto border border-gray-600 rounded-md shadow-sm text-sm leading-4 font-medium text-gray-300 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500'
+						className='cursor-pointer bg-gray-700 py-2 px-3 mx-auto border border-gray-600 rounded-md shadow-sm  leading-4 font-medium text-gray-300 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500'
 					>
 						<Upload className='h-5 w-5 inline-block mr-2' />
 						Upload Image
 					</label>
 				</div>
                 <>
-                    { newCategory.imageURL !== "" ? <span className='mx-auto text-sm text-gray-400'>Image Uploaded</span> : ""}
+                    { newCategory.imageURL !== "" ? <span className='mx-auto  text-gray-400'>Image Uploaded</span> : ""}
                 </>
                 { newCategory.imageURL && <img src={newCategory.imageURL} className="mx-auto h-60 object-center w-1/5 rounded-lg"/>}
 				<button
 					onClick={handleSubmit}
 					className='w-full flex justify-center py-2 px-4 border border-transparent rounded-md 
-					shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 
+					shadow-sm  font-medium text-white bg-emerald-600 hover:bg-emerald-700 
 					focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 disabled:opacity-50'
 					disabled={loading}
 				>
@@ -145,32 +145,32 @@ const ManageCategories = () => {
 
             <button className="btn bg-blue-600 rounded-lg px-4 py-2 mx-auto flex mt-5 w-1/3 justify-center" onClick={toggleShowAll}>Show All Categories</button>
             {showAllCategories &&
-                <div className="mt-10 p-5 rounded-lg border">
-                    <h2 className='text-2xl font-semibold mb-6 text-red-500'>Delete Category</h2>
-                    <table className=' min-w-full divide-y divide-gray-700'>
+                <div className="mt-10 rounded-lg border">
+                    <h2 className='text-2xl font-semibold p-5 text-emerald-500'>All Categories</h2>
+                    <table className='min-w-full divide-y divide-gray-700'>
                     <thead className='bg-gray-500'>
                         <tr>
                             <th
                                 scope='col'
-                                className='px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider'
+                                className='px-6 py-3 text-left  font-medium text-gray-300 uppercase tracking-wider'
                             >
                                 Category
                             </th>
                             <th
                                 scope='col'
-                                className='px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider'
+                                className='px-6 py-3 text-left  font-medium text-gray-300 uppercase tracking-wider'
                             >
                                 Ref
                             </th>
                             <th
                                 scope='col'
-                                className='mx-4 px-2 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider'
+                                className='mx-4 px-2 py-3 text-left  font-medium text-gray-300 uppercase tracking-wider'
                             >
                                 Products
                             </th>
                             <th
                                 scope='col'
-                                className='px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider'
+                                className='px-6 py-3 text-left  font-medium text-gray-300 uppercase tracking-wider'
                             >
                                 Actions
                             </th>
@@ -180,40 +180,40 @@ const ManageCategories = () => {
                     <tbody className='bg-gray-800 divide-y divide-gray-700'>
                         {categories?.map((category) => (
                             <tr key={category._id} className='hover:bg-gray-700'>
-                                <td className='px-6 py-4 whitespace-nowrap'>
+                                <td className='p-4'>
                                     <div className='flex items-center'>
-                                        <div className='flex-shrink-0 h-10 w-10'>
+                                        <div className='flex-shrink-0 '>
                                             <img
-                                                className='h-10 w-10 rounded-full object-cover'
+                                                className='h-10 w-10 rounded-2xl object-cover'
                                                 src={category.imageURL}
                                                 alt={category.name}
                                             />
                                         </div>
                                         <div className='ml-4'>
-                                            <div className='text-sm font-medium text-white'>{category.name}</div>
+                                            <div className=' font-medium text-white'>{category.name}</div>
                                         </div>
                                     </div>
                                 </td>
-                                <td className='px-6 py-4 whitespace-nowrap'>
+                                <td className='px-6 py-4'>
                                     {category.ref}
                                 </td>
-                                <td className='mx-4 px-4 py-4 '>
+                                <td className='mx-4 p-4'>
                                     {count[category.ref]}
                                 </td>
-                                <td className='px-6 py-4 whitespace-nowrap text-sm font-medium'>
+                                <td className='px-6 py-4 whitespace-nowrap  font-medium'>
                                     <button
                                         onClick={() => handleDeleteCategory(category._id)}
                                         className='text-red-400 hover:text-red-300'
                                         title="Delete category"
                                     >
-                                        <Trash className='h-5 w-5 mx-2' />
+                                        <Trash className='mx-2 ' />
                                     </button>
                                     <button
 									onClick={() => openModal(category._id)}
 									className='text-gray-400 hover:text-white'
                                     title="Edit category info"
 								>
-									<Edit3 className='h-5 w-5 mx-2' />
+									<Edit3 className='mx-2' />
 								</button>
                                 </td>
                             </tr>
@@ -286,7 +286,7 @@ const EditForm = ({open, onClose, children, oneCategory}) =>
                 {children}
                 <form onSubmit={handleSubmit} className='space-y-4'>
                     <div>
-                        <label htmlFor='name' className='block text-sm font-medium text-gray-300'>
+                        <label htmlFor='name' className='block  font-medium text-gray-300'>
                             Category Name
                         </label>
                         <input
@@ -322,21 +322,21 @@ const EditForm = ({open, onClose, children, oneCategory}) =>
                         <input type='file' id='imageModal' className='sr-only' accept='image/*' onChange={handleImageChangeModal} />
                         <label
                             htmlFor='imageModal'
-                            className='cursor-pointer bg-gray-700 py-2 px-3 mx-auto border border-gray-600 rounded-md shadow-sm text-sm leading-4 font-medium text-gray-300 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500'
+                            className='cursor-pointer bg-gray-700 py-2 px-3 mx-auto border border-gray-600 rounded-md shadow-sm  leading-4 font-medium text-gray-300 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500'
                         >
                             <Upload className='h-5 w-5 inline-block mr-2' />
                             Upload Image
                         </label>
                     </div>
                     <>
-                        { newCategoryModal.imageURL !== "" ? <span className='mx-auto text-sm text-gray-400'>Image Uploaded</span> : ""}
+                        { newCategoryModal.imageURL !== "" ? <span className='mx-auto  text-gray-400'>Image Uploaded</span> : ""}
                     </>
                     { newCategoryModal.imageURL && <img src={newCategoryModal.imageURL} className="mx-auto h-60 object-center w-1/5 rounded-lg"/>}
 
                     <button
                         onClick={handleSubmit}
                         className='w-full flex justify-center py-2 px-4 border border-transparent rounded-md 
-                        shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 
+                        shadow-sm  font-medium text-white bg-emerald-600 hover:bg-emerald-700 
                         focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 disabled:opacity-50'
                         disabled={loading}
                     >

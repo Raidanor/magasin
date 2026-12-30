@@ -89,5 +89,17 @@ export const useCategoryStore = create((set, get) => ({
 			set({ loading: false });
 			toast.error(error.response.data.error || "Failed to edit product info");
 		}
-	},   
+	},
+    getOneCategoryByRef: async (categoryRef) => {
+		set({ loading: true });
+		try {
+			const response = await axios.get(`/category/byref/${categoryRef}`);
+            
+			set({ oneCategory: response.data.category, loading: false });
+
+		} catch (error) {
+			set({ loading: false });
+			toast.error(error.response.data.error || "Failed to edit product info");
+		}
+	},
 }))

@@ -3,19 +3,20 @@ import { getAllProducts, getFeaturedProducts, createProduct,
         deleteProduct, getRecommendedProducts,
         getProductsByCategory, toggleFeaturedProduct,
         editProduct, getOneProduct, toggleLimitedProduct, 
-        toggleAvailable} 
+        toggleAvailable, deleteOneImage} 
     from "../controllers/product.controller.js"
 import { protectRoute, adminRoute } from "../middleware/auth.middleware.js"
 
 const router = express.Router()
 
-router.get("/", protectRoute, adminRoute,  getAllProducts)
+router.get("/", protectRoute, adminRoute, getAllProducts)
 router.get("/get/:id", getOneProduct)
 router.get("/featured", getFeaturedProducts)
 router.get("/recommendations", protectRoute, getRecommendedProducts)
 router.get("/category/:category", getProductsByCategory)
 
 router.delete("/:id", protectRoute, adminRoute, deleteProduct)
+router.delete("/deleteOneImage/:publicId", protectRoute, adminRoute, deleteOneImage)
 
 router.post("/", protectRoute, adminRoute, createProduct)
 router.post("/edit/:id", protectRoute, adminRoute, editProduct)
